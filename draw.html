@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Drawing Canvas</title>
+
+<style>
+
+body{
+margin:0;
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+canvas{
+flex:1;
+background:white;
+}
+
+.toolbar{
+height:70px;
+background:#222;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+}
+
+button,input{
+padding:8px;
+border:none;
+border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="toolbar">
+
+<button onclick="brush()">Brush</button>
+<button onclick="eraser()">Eraser</button>
+
+<input type="color" id="color">
+
+<input type="range" id="size" min="1" max="40" value="5">
+
+<button onclick="clearCanvas()">Clear</button>
+
+<button onclick="location.href='index.html'">Home</button>
+
+</div>
+
+<script>
+
+const canvas=document.getElementById("canvas")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight-70
+
+let drawing=false
+let erasing=false
+
+/* Mouse */
+
+canvas.addEventListener("mousedown",()=>drawing=true)
+
+canvas.addEventListener("mouseup",()=>{
+drawing=false
+ctx.beginPath()
+})
+
+canvas.addEventListener("mousemove",drawMouse)
+
+/* Touch */
+
+canvas.addEventListener("touchstart",()=>drawing=true)
+
+canvas.addEventListener("touchend",()=>{
+drawing=false
+ctx.beginPath()
+})
+
+canvas.addEventListener("touchmove",drawTouch)
+
+/* Draw functions */
+
+function drawMouse(e){
+
+if(!drawing) return
+
+ctx.lineWidth=document.getElementById("size").value
+ctx.lineCap="round"
+
+ctx.strokeStyle=erasing ? "white" : document.getElementById("color").value
+
+ctx.lineTo(e.clientX,e.clientY)
+ctx.stroke()
+ctx.beginPath()
+ctx.moveTo(e.clientX,e.clientY)
+
+}
+
+function drawTouch(e){
+
+if(!drawing) return
+
+e.preventDefault()
+
+let touch=e.touches[0]
+
+ctx.lineWidth=document.getElementById("size").value
+ctx.lineCap="round"
+
+ctx.strokeStyle=erasing ? "white" : document.getElementById("color").value
+
+ctx.lineTo(touch.clientX,touch.clientY)
+ctx.stroke()
+ctx.beginPath()
+ctx.moveTo(touch.clientX,touch.clientY)
+
+}
+
+function brush(){erasing=false}
+function eraser(){erasing=true}
+
+function clearCanvas(){
+ctx.clearRect(0,0,canvas.width,canvas.height)
+}
+
+</script>
+
+</body>
+</html>

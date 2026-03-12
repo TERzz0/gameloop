@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The Ball</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+background:#f4f4f4;
+}
+
+#menu{
+text-align:center;
+padding-top:80px;
+}
+
+.color{
+width:40px;
+height:40px;
+display:inline-block;
+margin:10px;
+cursor:pointer;
+border:3px solid black;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:20px;
+font-size:16px;
+cursor:pointer;
+}
+
+#game{
+display:none;
+position:relative;
+height:300px;
+border-bottom:4px solid black;
+overflow:hidden;
+}
+
+#ball{
+width:40px;
+height:40px;
+border-radius:50%;
+position:absolute;
+bottom:0;
+left:80px;
+}
+
+.obstacle{
+width:25px;
+height:40px;
+position:absolute;
+bottom:0;
+}
+
+#score{
+position:absolute;
+top:10px;
+right:20px;
+font-size:20px;
+}
+
+#gameover{
+display:none;
+text-align:center;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+
+<h1>THE BALL</h1>
+
+<p>Select Ball Color</p>
+
+<div>
+<div class="color" style="background:orange" onclick="setColor('orange')"></div>
+<div class="color" style="background:blue" onclick="setColor('blue')"></div>
+<div class="color" style="background:green" onclick="setColor('green')"></div>
+<div class="color" style="background:yellow" onclick="setColor('yellow')"></div>
+</div>
+
+<button onclick="startGame()">START GAME</button>
+
+</div>
+
+<div id="game">
+
+<div id="score">Score: 0</div>
+<div id="ball"></div>
+
+</div>
+
+<div id="gameover">
+
+<h2>Game Over</h2>
+
+<button onclick="restart()">Restart</button>
+<button onclick="goHome()">Home</button>
+
+</div>
+
+<script>
+
+let ball=document.getElementById("ball")
+let game=document.getElementById("game")
+
+let gravity=0.6
+let velocity=0
+let jumping=false
+
+let score=0
+let speed=4
+
+let obstacles=[]
+
+const colors=["green","brown","#39ff14","#3b1f0b"]
+
+let ballColor="blue"
+
+function setColor(c){
+ballColor=c
+}
+
+function startGame(){
+
+document.getElementById("menu").style.display="none"
+game.style.display="block"
+
+ball.style.background=ballColor
+
+gameLoop()
+spawnObstacle()
+
+}
+
+document.addEventListener("keydown",jump)
+game.addEventListener("touchstart",jump)
+
+function jump(){
+
+if(!jumping){
+velocity=12
+jumping=true
+}
+
+}
+
+function spawnObstacle(){
+
+let obs=document.createElement("div")
+obs.classList.add("obstacle")
+
+obs.style.background=colors[Math.floor(Math.random()*colors.length)]
+
+obs.style.right="-30px"
+
+game.appendChild(obs)
+
+obstacles.push({
+el:obs,
+x:window.innerWidth
+})
+
+setTimeout(spawnObstacle,2000)
+
+}
+
+function gameLoop(){
+
+velocity-=gravity
+
+let bottom=parseFloat(ball.style.bottom||0)
+
+bottom+=velocity
+
+if(bottom<=0){
+bottom=0
+velocity=0
+jumping=false
+}
+
+ball.style.bottom=bottom+"px"
+
+for(let o of obstacles){
+
+o.x-=speed
+o.el.style.right=(window.innerWidth-o.x)+"px"
+
+let b=ball.getBoundingClientRect()
+let r=o.el.getBoundingClientRect()
+
+if(b.left<r.right && b.right>r.left && b.bottom>r.top){
+
+game.style.display="none"
+document.getElementById("gameover").style.display="block"
+return
+
+}
+
+}
+
+score+=0.3
+
+if(Math.floor(score)%100===0){
+speed+=0.02
+}
+
+document.getElementById("score").innerText="Score: "+Math.floor(score)
+
+requestAnimationFrame(gameLoop)
+
+}
+
+function restart(){
+location.reload()
+}
+
+function goHome(){
+location.href="index.html"
+}
+
+</script>
+
+</body>
+</html>

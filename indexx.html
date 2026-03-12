@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Choose Game</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-family:Arial, sans-serif;
+
+/* background image */
+background: url("./pagebg.jpg") no-repeat center center;
+background-size: cover;
+}
+
+/* Title */
+
+.title{
+background:black;
+color:#39ff14;
+padding:20px 40px;
+font-size:28px;
+font-weight:bold;
+border-radius:10px;
+margin-bottom:40px;
+}
+
+/* Buttons */
+
+.btn{
+padding:18px 40px;
+margin:15px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:rgba(255,255,255,0.9);
+box-shadow:0 8px 20px rgba(0,0,0,0.35);
+cursor:pointer;
+transition:0.2s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+/* More text */
+
+.more{
+position:absolute;
+bottom:45px;
+color:white;
+background:rgba(0,0,0,0.6);
+padding:6px 14px;
+border-radius:10px;
+font-size:14px;
+}
+
+/* Instagram footer */
+
+.footer{
+position:absolute;
+bottom:15px;
+color:white;
+background:rgba(0,0,0,0.6);
+padding:6px 14px;
+border-radius:10px;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">
+GAME LOOP
+</div>
+
+<button class="btn" onclick="location.href='ball.html'">
+Ball Game
+</button>
+
+<button class="btn" onclick="location.href='draw.html'">
+Drawing Canvas
+</button>
+
+<div class="more">
+More to come
+</div>
+
+<div class="footer">
+@abhi_n4v_z0
+</div>
+
+</body>
+</html>
